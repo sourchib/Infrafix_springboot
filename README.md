@@ -72,3 +72,81 @@ The application will start on `http://localhost:8080`.
 *   `/api/categories` - Report categories
 *   `/api/status` - Report statuses
 *   `/api/progress` - Report progress updates
+
+### Autentikasi (JWT)
+
+Aplikasi ini menggunakan JSON Web Tokens (JWT) untuk otentikasi. Berikut adalah langkah-langkah untuk mendaftar, masuk, dan menggunakan token JWT untuk mengakses endpoint yang dilindungi.
+
+#### 1. Registrasi Pengguna Baru
+
+Untuk mendaftar pengguna baru, kirim permintaan POST ke `/api/auth/register`.
+
+**Contoh Permintaan (menggunakan Postman atau `curl`):**
+
+```http
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "username": "newuser",
+    "password": "password123",
+    "email": "newuser@example.com"
+}
+```
+
+**Contoh Respons Sukses:**
+
+```json
+{
+    "status": "success",
+    "message": "User registered successfully",
+    "data": {
+        "id": 1,
+        "username": "newuser",
+        "email": "newuser@example.com"
+    }
+}
+```
+
+#### 2. Login Pengguna dan Mendapatkan JWT
+
+Setelah registrasi, Anda dapat login untuk mendapatkan token JWT dengan mengirim permintaan POST ke `/api/auth/login`.
+
+**Contoh Permintaan (menggunakan Postman atau `curl`):**
+
+```http
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "newuser",
+    "password": "password123"
+}
+```
+
+**Contoh Respons Sukses:**
+
+```json
+{
+    "status": "success",
+    "message": "Login successful",
+    "data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+    }
+}
+```
+
+Simpan nilai `token` ini. Ini adalah JWT Anda yang akan digunakan untuk otentikasi permintaan selanjutnya.
+
+#### 3. Menggunakan JWT untuk Mengakses Endpoint yang Dilindungi
+
+Untuk mengakses endpoint yang memerlukan otentikasi, sertakan token JWT di header `Authorization` dengan skema `Bearer`.
+
+**Contoh Permintaan (menggunakan Postman atau `curl`):**
+
+```http
+GET http://localhost:8080/api/reports
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+```
+
+Ganti `eyJhbGci...w5c` dengan token JWT aktual yang Anda terima saat login.
