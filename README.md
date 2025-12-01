@@ -1,47 +1,47 @@
 # Infrafix - Laporan Warga untuk Infrastruktur
 
-This project is a Java Spring Boot application for managing citizen reports related to infrastructure activities. It provides a robust backend for handling reports, assignments, audits, ratings, and notifications.
+Proyek ini adalah aplikasi Java Spring Boot untuk mengelola laporan warga terkait aktivitas infrastruktur. Aplikasi ini menyediakan backend yang kuat untuk menangani laporan, penugasan, audit, penilaian, dan notifikasi.
 
-## API Documentation
+## Dokumentasi API
 
-Detailed API documentation will be generated and can be accessed [here](link-to-api-docs-if-available).
+Dokumentasi API terperinci akan dibuat dan dapat diakses [di sini](link-to-api-docs-if-available).
 
-## Key Features
+## Fitur Utama
 
-*   **Report Management:** Citizens can submit reports regarding infrastructure issues.
-*   **Assignment System:** Reports can be assigned to relevant personnel for action.
-*   **Audit Trail:** Track changes and actions related to reports.
-*   **Rating System:** Users can rate the resolution of reported issues.
-*   **Notifications:** Keep users informed about the status of their reports.
+*   **Manajemen Laporan:** Warga dapat mengajukan laporan mengenai masalah infrastruktur.
+*   **Sistem Penugasan:** Laporan dapat ditugaskan kepada personel yang relevan untuk ditindaklanjuti.
+*   **Jejak Audit:** Melacak perubahan dan tindakan terkait laporan.
+*   **Sistem Penilaian:** Pengguna dapat menilai penyelesaian masalah yang dilaporkan.
+*   **Notifikasi:** Memberi informasi kepada pengguna tentang status laporan mereka.
 
-## Technologies Used
+## Teknologi yang Digunakan
 
 *   Java
 *   Spring Boot
 *   Maven
-*   MySQL (or other database)
-*   JWT for authentication
+*   PostgreSQL (atau database lain)
+*   JWT untuk otentikasi
 
-## Getting Started
+## Memulai
 
-### Prerequisites
+### Prasyarat
 
-*   Java Development Kit (JDK) 17 or higher
-*   Maven 3.6.x or higher
-*   A MySQL database (or other compatible database)
+*   Java Development Kit (JDK) 17 atau lebih tinggi
+*   Maven 3.6.x atau lebih tinggi
+*   Database PostgreSQL (atau database lain yang kompatibel)
 
-### Setup
+### Pengaturan
 
-1.  **Clone the repository:**
+1.  **Kloning repositori:**
     ```bash
     git clone git@github.com:sourchib/Infrafix_springboot.git
     cd Infrafix_springboot
     ```
-2.  **Configure Database:**
-    Update `src/main/resources/application.properties` with your database connection details.
+2.  **Konfigurasi Database:**
+    Perbarui `src/main/resources/application.properties` dengan detail koneksi database Anda.
 
     ```properties
-    spring.datasource.url=jdbc:mysql://localhost:3306/infrafix_db
+    spring.datasource.url=jdbc:postgresql://localhost:5432/infrafix_db
     spring.datasource.username=your_username
     spring.datasource.password=your_password
     spring.jpa.hibernate.ddl-auto=update
