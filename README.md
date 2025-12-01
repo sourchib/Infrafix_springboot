@@ -57,6 +57,31 @@ Dokumentasi API terperinci akan dibuat dan dapat diakses [di sini](link-to-api-d
 
 The application will start on `http://localhost:8080`.
 
+## Struktur Proyek
+
+Berikut adalah gambaran umum struktur direktori utama proyek:
+
+```
+.
+├── src/
+│   ├── main/
+│   │   ├── java/id/infrafix/infrastruktur/
+│   │   │   ├── auth/             # Kelas-kelas terkait otentikasi (controller, request)
+│   │   │   ├── controller/       # Endpoint REST API untuk berbagai entitas
+│   │   │   ├── core/             # Antarmuka dan layanan inti
+│   │   │   ├── dto/              # Objek Transfer Data (DTO) untuk permintaan dan respons
+│   │   │   ├── handler/          # Penanganan pengecualian global dan respons
+│   │   │   ├── model/            # Entitas JPA (model database)
+│   │   │   ├── repository/       # Antarmuka Spring Data JPA untuk akses database
+│   │   │   ├── security/         # Konfigurasi keamanan (JWT, filter, dll.)
+│   │   │   └── service/          # Logika bisnis dan layanan
+│   │   └── resources/            # File konfigurasi (application.properties, jwt.properties)
+│   └── test/                     # Kelas-kelas untuk pengujian unit dan integrasi
+├── pom.xml                       # File konfigurasi proyek Maven
+├── data.sql                      # Skrip SQL untuk inisialisasi data (opsional)
+└── README.md                     # Dokumentasi proyek ini
+```
+
 ## API Endpoints
 
 (This section will be populated with specific API endpoints once the documentation is generated or extracted.)
