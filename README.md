@@ -175,3 +175,125 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3O
 ```
 
 Ganti `eyJhbGci...w5c` dengan token JWT aktual yang Anda terima saat login.
+
+### Unggah Gambar untuk Laporan
+
+Untuk membuat atau memperbarui laporan dengan gambar, Anda dapat menyertakan file gambar sebagai `MultipartFile` dengan nama `imageFile`.
+
+**Contoh Permintaan (membuat laporan dengan gambar menggunakan Postman):**
+
+```http
+POST http://localhost:8080/api/reports
+Content-Type: multipart/form-data
+
+--boundary
+Content-Disposition: form-data; name="reportRequest"
+Content-Type: application/json
+
+{
+    "reportIdentifier": "REPORT-001",
+    "statusId": 1,
+    "reporterUserId": 1,
+    "categoryId": 1,
+    "officeId": "OFFICE-A",
+    "note": "Jalan rusak di depan kantor."
+}
+--boundary
+Content-Disposition: form-data; name="imageFile"; filename="report_image.jpg"
+Content-Type: image/jpeg
+
+[Binary content of report_image.jpg]
+--boundary--
+```
+
+**Contoh Respons Sukses:**
+
+```json
+{
+    "reportId": 1,
+    "reportIdentifier": "REPORT-001",
+    "statusId": 1,
+    "reporterUserId": 1,
+    "assignedByUserId": null,
+    "assignedToUserId": null,
+    "categoryId": 1,
+    "officeId": "OFFICE-A",
+    "note": "Jalan rusak di depan kantor.",
+    "imageUrl": "/images/unique-image-name.jpg",
+    "createdAt": "2023-10-27T10:00:00Z"
+}
+```
+
+### Fitur Pagination
+
+Endpoint `/api/reports` mendukung pagination untuk mengambil daftar laporan. Anda dapat menggunakan parameter query `page`, `size`, dan `sort`.
+
+*   `page`: Nomor halaman yang ingin diambil (dimulai dari 0).
+*   `size`: Jumlah item per halaman.
+*   `sort`: Properti untuk mengurutkan data, diikuti dengan koma untuk arah pengurutan (misalnya, `createdAt,desc`).
+
+**Contoh Permintaan (mengambil laporan dengan pagination):**
+
+```http
+GET http://localhost:8080/api/reports?page=0&size=10&sort=createdAt,desc
+Authorization: Bearer [Your JWT Token]
+```
+
+**Contoh Respons Sukses:**
+
+```json
+{
+    "content": [
+        {
+            "reportId": 1,
+            "reportIdentifier": "REPORT-001",
+            "statusId": 1,
+            "reporterUserId": 1,
+            "assignedByUserId": null,
+            "assignedToUserId": null,
+            "categoryId": 1,
+            "officeId": "OFFICE-A",
+            "note": "Jalan rusak di depan kantor.",
+            "imageUrl": "/images/unique-image-name.jpg",
+            "createdAt": "2023-10-27T10:00:00Z"
+        },
+        {
+            "reportId": 2,
+            "reportIdentifier": "REPORT-002",
+            "statusId": 2,
+            "reporterUserId": 1,
+            "assignedByUserId": null,
+            "assignedToUserId": null,
+            "categoryId": 2,
+            "officeId": "OFFICE-B",
+            "note": "Lampu jalan mati.",
+            "imageUrl": null,
+            "createdAt": "2023-10-26T15:30:00Z"
+        }
+    ],
+    "pageable": {
+        "pageNumber": 0,
+        "pageSize": 10,
+        "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+        },
+        "offset": 0,
+        "paged": true,
+        "unpaged": false
+    },
+    "last": true,
+    "totalPages": 1,
+    "totalElements": 2,
+    "size": 10,
+    "number": 0,
+    "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+    },
+    "first": true,
+    "numberOfElements": 2,
+    "empty": false
+}
