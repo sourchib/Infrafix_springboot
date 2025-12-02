@@ -122,6 +122,8 @@ public class NotificationService {
     }
 
     private NotificationResponse mapToNotificationResponse(Notification notification) {
-        return new NotificationResponse(notification.getNotificationId(), notification.getUser(), notification.getAssignment(), notification.getChannel(), notification.getTitle(), notification.getBody(), notification.getIsRead(), notification.getCreatedAt(), notification.getSentAt());
+        Long userId = (notification.getUser() != null) ? notification.getUser().getId() : null;
+        Long assignmentId = (notification.getAssignment() != null) ? notification.getAssignment().getAssignment_id() : null;
+        return new NotificationResponse(notification.getNotificationId(), userId, assignmentId, notification.getChannel(), notification.getTitle(), notification.getBody(), notification.getIsRead(), notification.getCreatedAt(), notification.getSentAt());
     }
 }

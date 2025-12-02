@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import id.infrafix.infrastruktur.model.User;
 import java.time.OffsetDateTime;
 
 @Data
@@ -14,7 +13,7 @@ public class AuditResponse {
     private Long auditId;
     private String entity;
     private Long entityId;
-    private User actor;
+    private Long actorId;
     private String actionType;
     private String oldValues;
     private String newValues;

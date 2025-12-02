@@ -4,6 +4,7 @@ import id.infrafix.infrastruktur.dto.StatusRequest;
 import id.infrafix.infrastruktur.dto.StatusResponse;
 import id.infrafix.infrastruktur.model.Status;
 import id.infrafix.infrastruktur.repository.StatusRepository;
+import id.infrafix.infrastruktur.handler.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -33,13 +34,13 @@ public class StatusService {
 
     public StatusResponse getStatusById(Long id) {
         Status status = statusRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Status not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("Status not found with id: " + id));
         return mapToStatusResponse(status);
     }
 
     public StatusResponse updateStatus(Long id, StatusRequest statusRequest) {
         Status status = statusRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Status not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("Status not found with id: " + id));
 
         status.setStatusName(statusRequest.getStatusName());
         status.setDescription(statusRequest.getDescription());

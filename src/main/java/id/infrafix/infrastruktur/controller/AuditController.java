@@ -3,12 +3,18 @@ package id.infrafix.infrastruktur.controller;
 import id.infrafix.infrastruktur.dto.AuditRequest;
 import id.infrafix.infrastruktur.dto.AuditResponse;
 import id.infrafix.infrastruktur.service.AuditService;
+import id.infrafix.infrastruktur.service.ExcelExportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.util.List;
 
 import java.time.OffsetDateTime;
@@ -19,6 +25,7 @@ import java.time.OffsetDateTime;
 public class AuditController {
 
     private final AuditService auditService;
+    private final ExcelExportService excelExportService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -78,5 +85,18 @@ public class AuditController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteAudit(@PathVariable Long id) {
         auditService.deleteAudit(id);
+    }
+
+    @GetMapping("/export/excel")
+    public ResponseEntity<byte[]> exportAuditsToExcel() throws IOException {
+        ByteArrayOutputStream outputStream = excelExportService.exportAuditLogsToExcel();
+        byte[] excelBytes = outputStream.toByteArray();
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+        headers.setContentDispositionFormData("attachment", "audit_logs.xlsx");
+        headers.setContentLength(excelBytes.length);
+
+        return new ResponseEntity<>(excelBytes, headers, HttpStatus.OK);
     }
 }

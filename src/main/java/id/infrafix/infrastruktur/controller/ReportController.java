@@ -8,7 +8,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestPart;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -20,7 +24,10 @@ public class ReportController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReportResponse createReport(@RequestBody ReportRequest reportRequest) {
+    public ReportResponse createReport(
+            @ModelAttribute ReportRequest reportRequest,
+            @RequestPart(value = "imageFile", required = false) MultipartFile imageFile) throws IOException {
+        reportRequest.setImageFile(imageFile);
         return reportService.createReport(reportRequest);
     }
 
@@ -74,7 +81,11 @@ public class ReportController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ReportResponse updateReport(@PathVariable Long id, @RequestBody ReportRequest reportRequest) {
+    public ReportResponse updateReport(
+            @PathVariable Long id,
+            @ModelAttribute ReportRequest reportRequest,
+            @RequestPart(value = "imageFile", required = false) MultipartFile imageFile) throws IOException {
+        reportRequest.setImageFile(imageFile);
         return reportService.updateReport(id, reportRequest);
     }
 

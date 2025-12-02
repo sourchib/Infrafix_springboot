@@ -11,7 +11,8 @@ import org.springframework.data.jpa.repository.Query;
 public interface ProgressRepository extends JpaRepository<Progress, Long> {
     @Query("SELECT p FROM Progress p WHERE p.assignment.assignment_id = :assignmentId")
     List<Progress> findByAssignment_id(Long assignmentId);
-    List<Progress> findByActorId(Long actorId);
+    @Query("SELECT p FROM Progress p WHERE p.actor.id = :actorId")
+    List<Progress> findByActor_id(Long actorId);
     @Query("SELECT p FROM Progress p WHERE p.statusTo.statusId = :statusToId")
     List<Progress> findByStatusTo_statusId(Long statusToId);
 }

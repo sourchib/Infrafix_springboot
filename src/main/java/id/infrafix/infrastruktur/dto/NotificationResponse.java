@@ -4,8 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import id.infrafix.infrastruktur.model.Assignment;
-import id.infrafix.infrastruktur.model.User;
 import java.time.OffsetDateTime;
 
 @Data
@@ -13,8 +11,8 @@ import java.time.OffsetDateTime;
 @NoArgsConstructor
 public class NotificationResponse {
     private Long notificationId;
-    private User user;
-    private Assignment assignment;
+    private Long userId;
+    private Long assignmentId;
     private String channel;
     private String title;
     private String body;
