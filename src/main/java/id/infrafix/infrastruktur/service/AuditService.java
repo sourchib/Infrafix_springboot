@@ -6,6 +6,7 @@ import id.infrafix.infrastruktur.model.Audit;
 import id.infrafix.infrastruktur.model.User;
 import id.infrafix.infrastruktur.repository.AuditRepository;
 import id.infrafix.infrastruktur.repository.UserRepository;
+import id.infrafix.infrastruktur.handler.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -23,7 +24,7 @@ public class AuditService {
 
     public AuditResponse createAudit(AuditRequest auditRequest) {
         User actor = userRepository.findById(auditRequest.getActorId())
-                .orElseThrow(() -> new RuntimeException("Actor user not found with id: " + auditRequest.getActorId()));
+                .orElseThrow(() -> new NotFoundException("Actor user not found with id: " + auditRequest.getActorId()));
 
         Audit audit = new Audit();
         audit.setEntity(auditRequest.getEntity());
@@ -51,7 +52,7 @@ public class AuditService {
 
     public AuditResponse getAuditById(Long id) {
         Audit audit = auditRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Audit not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("Audit not found with id: " + id));
         return mapToAuditResponse(audit);
     }
 
@@ -85,10 +86,10 @@ public class AuditService {
 
     public AuditResponse updateAudit(Long id, AuditRequest auditRequest) {
         Audit audit = auditRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Audit not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("Audit not found with id: " + id));
 
         User actor = userRepository.findById(auditRequest.getActorId())
-                .orElseThrow(() -> new RuntimeException("Actor user not found with id: " + auditRequest.getActorId()));
+                .orElseThrow(() -> new NotFoundException("Actor user not found with id: " + auditRequest.getActorId()));
 
         audit.setEntity(auditRequest.getEntity());
         audit.setEntityId(auditRequest.getEntityId());
@@ -106,6 +107,7 @@ public class AuditService {
     }
 
     private AuditResponse mapToAuditResponse(Audit audit) {
-        return new AuditResponse(audit.getAuditId(), audit.getEntity(), audit.getEntityId(), audit.getActor(), audit.getActionType(), audit.getOldValues(), audit.getNewValues(), audit.getCreatedAt());
+        Long actorId = (audit.getActor() != null) ? audit.getActor().getId() : null;
+        return new AuditResponse(audit.getAuditId(), audit.getEntity(), audit.getEntityId(), actorId, audit.getActionType(), audit.getOldValues(), audit.getNewValues(), audit.getCreatedAt());
     }
 }

@@ -3,7 +3,6 @@ package id.infrafix.infrastruktur.security;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
-
 @Configuration
 @PropertySource("classpath:otherconfig.properties")
 public class OtherConfig {

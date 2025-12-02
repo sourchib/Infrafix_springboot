@@ -131,3 +131,15 @@ CREATE TABLE Audit (
     
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Initial Data for UserRole
+INSERT INTO roles (role_id, role_name, description) VALUES
+(1, 'citizen', 'Pengguna yang membuat dan memonitor laporan.'),
+(2, 'admin', 'Pengguna dengan hak penuh untuk menugaskan dan mengelola sistem.'),
+(3, 'technician', 'Pengguna yang bertugas menyelesaikan penugasan.');
+
+INSERT INTO "public"."users" (id, role_id, username, email, password) VALUES
+(1, 2, 'admin', 'lamine.admin@infrafix.com', '$2y$10$vjfmlJwL1iQTn2C2NwpzFuR3LMRM7Pz9S800bDITPHSF/JB5hDpT2'),
+(2, 2, 'islam', 'hansi.super@infrafix.com', '$2y$10$vjfmlJwL1iQTn2C2NwpzFuR3LMRM7Pz9S800bDITPHSF/JB5hDpT2'),
+(3, 3, 'usman', 'usman.tech@infrafix.com', '$2y$10$vjfmlJwL1iQTn2C2NwpzFuR3LMRM7Pz9S800bDITPHSF/JB5hDpT2')  -- Koma dihilangkan di sini
+ON CONFLICT (id) DO NOTHING;

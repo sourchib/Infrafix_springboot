@@ -1,5 +1,6 @@
 package id.infrafix.infrastruktur.core;
 
+import id.infrafix.infrastruktur.handler.InvalidFileException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -16,7 +17,7 @@ public class ImageUploadService {
 
     public String uploadImage(MultipartFile file) throws IOException {
         if (file.isEmpty()) {
-            throw new IOException("Failed to store empty file.");
+            throw new InvalidFileException("Failed to store empty file.");
         }
 
         // Create the upload directory if it doesn't exist

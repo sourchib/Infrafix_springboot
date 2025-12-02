@@ -46,6 +46,9 @@ public class Report {
     @Column(columnDefinition = "TEXT")
     private String note;
 
+    @Column(length = 255) // Assuming image URL/path won't exceed 255 characters
+    private String imageUrl;
+
     @Column(columnDefinition = "TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP")
     private OffsetDateTime createdAt;
 

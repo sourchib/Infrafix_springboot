@@ -80,14 +80,14 @@ public class NotificationService {
     }
 
     public List<NotificationResponse> getNotificationsByAssignmentId(Long assignmentId) {
-        List<Notification> notifications = notificationRepository.findByAssignmentId(assignmentId);
+        List<Notification> notifications = notificationRepository.findByAssignment_id(assignmentId);
         return notifications.stream()
                 .map(this::mapToNotificationResponse)
                 .collect(Collectors.toList());
     }
 
     public NotificationResponse getNotificationByUserIdAndAssignmentId(Long userId, Long assignmentId) {
-        Notification notification = notificationRepository.findByUserIdAndAssignmentId(userId, assignmentId)
+        Notification notification = notificationRepository.findByUserIdAndAssignment_id(userId, assignmentId)
                 .orElseThrow(() -> new RuntimeException("Notification not found for user: " + userId + " and assignment: " + assignmentId));
         return mapToNotificationResponse(notification);
     }
@@ -122,6 +122,8 @@ public class NotificationService {
     }
 
     private NotificationResponse mapToNotificationResponse(Notification notification) {
-        return new NotificationResponse(notification.getNotificationId(), notification.getUser(), notification.getAssignment(), notification.getChannel(), notification.getTitle(), notification.getBody(), notification.getIsRead(), notification.getCreatedAt(), notification.getSentAt());
+        Long userId = (notification.getUser() != null) ? notification.getUser().getId() : null;
+        Long assignmentId = (notification.getAssignment() != null) ? notification.getAssignment().getAssignment_id() : null;
+        return new NotificationResponse(notification.getNotificationId(), userId, assignmentId, notification.getChannel(), notification.getTitle(), notification.getBody(), notification.getIsRead(), notification.getCreatedAt(), notification.getSentAt());
     }
 }

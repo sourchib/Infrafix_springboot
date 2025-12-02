@@ -4,9 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import id.infrafix.infrastruktur.model.Category;
-import id.infrafix.infrastruktur.model.Status;
-import id.infrafix.infrastruktur.model.User;
 import java.time.OffsetDateTime;
 
 @Data
@@ -15,12 +12,13 @@ import java.time.OffsetDateTime;
 public class ReportResponse {
     private Long reportId;
     private String reportIdentifier;
-    private Status status;
-    private User reporterUser;
-    private User assignedByUser;
-    private User assignedToUser;
-    private Category category;
+    private Long statusId;
+    private Long reporterUserId;
+    private Long assignedByUserId;
+    private Long assignedToUserId;
+    private Long categoryId;
     private String officeId;
     private String note;
+    private String imageUrl;
     private OffsetDateTime createdAt;
 }
