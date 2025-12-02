@@ -72,7 +72,7 @@ public class ProgressService {
     }
 
     public List<ProgressResponse> getProgressByAssignmentId(Long assignmentId) {
-        List<Progress> progressList = progressRepository.findByAssignmentId(assignmentId);
+        List<Progress> progressList = progressRepository.findByAssignment_id(assignmentId);
         return progressList.stream()
                 .map(this::mapToProgressResponse)
                 .collect(Collectors.toList());
@@ -86,7 +86,7 @@ public class ProgressService {
     }
 
     public List<ProgressResponse> getProgressByStatusToId(Long statusToId) {
-        List<Progress> progressList = progressRepository.findByStatusToId(statusToId);
+        List<Progress> progressList = progressRepository.findByStatusTo_statusId(statusToId);
         return progressList.stream()
                 .map(this::mapToProgressResponse)
                 .collect(Collectors.toList());

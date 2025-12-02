@@ -94,7 +94,7 @@ public class ReportService {
     }
 
     public List<ReportResponse> getReportsByStatusId(Long statusId) {
-        List<Report> reports = reportRepository.findByStatusId(statusId);
+        List<Report> reports = reportRepository.findByStatus_statusId(statusId);
         return reports.stream()
                 .map(this::mapToReportResponse)
                 .collect(Collectors.toList());
@@ -115,7 +115,7 @@ public class ReportService {
     }
 
     public List<ReportResponse> getReportsByCategoryId(Long categoryId) {
-        List<Report> reports = reportRepository.findByCategoryId(categoryId);
+        List<Report> reports = reportRepository.findByCategory_categoryId(categoryId);
         return reports.stream()
                 .map(this::mapToReportResponse)
                 .collect(Collectors.toList());

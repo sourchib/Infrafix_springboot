@@ -80,14 +80,14 @@ public class NotificationService {
     }
 
     public List<NotificationResponse> getNotificationsByAssignmentId(Long assignmentId) {
-        List<Notification> notifications = notificationRepository.findByAssignmentId(assignmentId);
+        List<Notification> notifications = notificationRepository.findByAssignment_id(assignmentId);
         return notifications.stream()
                 .map(this::mapToNotificationResponse)
                 .collect(Collectors.toList());
     }
 
     public NotificationResponse getNotificationByUserIdAndAssignmentId(Long userId, Long assignmentId) {
-        Notification notification = notificationRepository.findByUserIdAndAssignmentId(userId, assignmentId)
+        Notification notification = notificationRepository.findByUserIdAndAssignment_id(userId, assignmentId)
                 .orElseThrow(() -> new RuntimeException("Notification not found for user: " + userId + " and assignment: " + assignmentId));
         return mapToNotificationResponse(notification);
     }
